@@ -90,7 +90,7 @@ Every chapter follows the same structure so learners know what to expect:
 
 ## Final Web Architecture
 
-### Frontend (React + Vite) — `/frontend`
+### Frontend (React + Vite + TypeScript) — `/frontend`
 
 ```
 frontend/src/
@@ -105,7 +105,7 @@ frontend/src/
 └── App.jsx
 ```
 
-### Backend (Node.js/Express) — `/backend`
+### Backend (Node.js/Express + TypeScript) — `/backend`
 
 ```
 backend/src/
