@@ -15,14 +15,7 @@
 
 ### วิธีติดตั้ง Claude Code
 
-1. สมัครบัญชีที่ [anthropic.com/claude-code](https://www.anthropic.com/claude-code)
-2. ติดตั้งผ่าน command line:
-
-```bash
-npm install -g @anthropic-ai/claude-code
-```
-
-**Pete's Recommendation:** ใช้ CLI version — ให้อิสระมากที่สุดและ customize ได้เต็มที่
+1. install from command line: [anthropic.com/claude-code](https://www.anthropic.com/claude-code)
 
 ### วิธีเริ่มใช้งาน
 
@@ -68,7 +61,7 @@ claude
 
 ---
 
-### Step 2: ปรับปรุง CLAUDE.md ให้สมบูรณ์
+### Step 2: ปรับปรุง CLAUDE.md ให้สมบูรณ์ (ถ้า ok แล้วไม่ต้องปรับก็ได้)
 
 > **Copy this prompt into Claude Code:**
 > ```
@@ -96,11 +89,17 @@ claude
 > 2. Install react-router-dom for routing
 > 3. Create a basic App.tsx that shows "Claude Code Playbook" as a heading
 > 4. Make sure npm run dev starts without errors
+> 5. Create a CLAUDE.md inside /frontend that documents:
+>    - This is the React + Vite + TypeScript frontend for the Claude Code Playbook docs site
+>    - Dev server: npm run dev (port 5173)
+>    - Build: npm run build
+>    - Key folders: src/pages/ for pages, src/components/ for reusable components
+>    - Conventions: Thai for UI text, English for code and comments
 > ```
 >
-> **What this does:** Claude จะสร้างและตั้งค่า React project ทั้งหมด
+> **What this does:** Claude จะสร้างและตั้งค่า React project พร้อม CLAUDE.md เฉพาะของ frontend
 >
-> **What to watch:** Claude จะรัน npm commands จริงและ verify ว่า install ได้ก่อนบอกว่าเสร็จ
+> **What to watch:** CLAUDE.md ใน `/frontend` จะช่วยให้ Claude จำ context ของ frontend โดยเฉพาะ เมื่อเปิด session จาก folder นั้นโดยตรง — แยกจาก CLAUDE.md ของ root project
 
 ---
 
@@ -114,18 +113,26 @@ claude
 > 3. Create src/index.ts with Express server on port 3001
 > 4. Add GET /health that returns { status: "ok" }
 > 5. Verify the server starts without errors
+> 6. Create a CLAUDE.md inside /backend that documents:
+>    - This is the Node.js + Express + TypeScript backend for the Claude Code Playbook docs site
+>    - Dev server: npx ts-node src/index.ts (port 3001)
+>    - Build: npx tsc
+>    - Key folders: src/routes/ for route handlers
+>    - Conventions: English for all code and comments, strict TypeScript
 > ```
 >
-> **What this does:** Claude จะสร้าง Express server พร้อม TypeScript
+> **What this does:** Claude จะสร้าง Express server พร้อม TypeScript และ CLAUDE.md เฉพาะของ backend
 >
-> **What to watch:** Claude จะ verify ว่า server รันได้จริงก่อนบอกว่าเสร็จ
+> **What to watch:** ตอนนี้ทั้ง root, frontend, และ backend ต่างมี CLAUDE.md ของตัวเอง — Claude จะโหลด CLAUDE.md ที่ใกล้ที่สุดกับ working directory เสมอ
 
 ---
 
 ## What You Built
 
 หลังจาก chapter นี้:
-- `CLAUDE.md` สมบูรณ์ — Claude จะจำ context นี้ทุก session
+- `CLAUDE.md` (root) — context ของ project ทั้งหมด
+- `frontend/CLAUDE.md` — context เฉพาะ React frontend
+- `backend/CLAUDE.md` — context เฉพาะ Express backend
 - `frontend/` — React + Vite + TypeScript พร้อมใช้งาน
 - `backend/` — Express server รันบน port 3001
 

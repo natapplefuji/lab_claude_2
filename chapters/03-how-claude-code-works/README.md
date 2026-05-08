@@ -59,9 +59,7 @@ Claude จำข้อมูลข้าม sessions ด้วย memory files �
 
 > **Copy this prompt into Claude Code:**
 > ```
-> Run /context and explain what I'm seeing. How full is the
-> context window right now? What's taking up the most space?
-> What happens when it gets full?
+> /context
 > ```
 >
 > **What this does:** Claude จะรัน /context และอธิบาย output
@@ -100,7 +98,7 @@ Claude จำข้อมูลข้าม sessions ด้วย memory files �
 
 ---
 
-### Step 4: สร้างหน้า "How CC Works" ให้ Docs Site
+### Step 4: สร้างหน้า "How Claude Code Works" ให้ Docs Site
 
 > **Copy this prompt into Claude Code:**
 > ```

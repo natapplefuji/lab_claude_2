@@ -15,7 +15,7 @@
 
 ### Skills คืออะไร?
 
-Skills คือ "training document" ที่สอน Claude วิธีทำงานแบบเฉพาะเจาะจง
+Skills คือ "training document" ที่สอน Claude ทำ Task แบบเฉพาะเจาะจง
 
 > "Skills are modular, self-contained packages that extend Claude's capabilities by providing specialized knowledge, workflows, and tools. Think of them as 'onboarding guides' for specific domains or tasks."
 
@@ -23,7 +23,7 @@ Skills คือ "training document" ที่สอน Claude วิธีท�
 
 | ประเภท | ทำอะไร |
 |--------|--------|
-| Reference | ความรู้และ preferences ที่ Claude จะไม่รู้เองได้ |
+| Reference | ใส่แหล่งความรู้และ preferences ที่ Claude ไม่สามารถรู้เองได้ |
 | Task | step-by-step instructions สำหรับงานเฉพาะ |
 
 ### Anatomy ของ Skill
@@ -31,6 +31,7 @@ Skills คือ "training document" ที่สอน Claude วิธีท�
 ```
 .claude/skills/my-skill/
 ├── SKILL.md          ← required — เนื้อหาหลักของ skill
+├── reference.md      ← detailed API docs - loaded when needed
 ├── examples.md       ← optional — ตัวอย่างการใช้
 └── scripts/
     └── helper.py     ← optional — scripts ช่วยเสริม
@@ -41,15 +42,22 @@ Skills คือ "training document" ที่สอน Claude วิธีท�
 ```yaml
 ---
 name: my-skill
-description: อธิบายว่า skill นี้ทำอะไร — CC ใช้ตัดสินใจว่าจะ invoke เมื่อไร
+description: อธิบายว่า skill นี้ทำอะไร — Claude ใช้ตัดสินใจว่าจะ invoke เมื่อไร
 allowed-tools: Read, Write, Bash
 model: claude-sonnet-4-6
 ---
+## Task
+- 1...
+- 2...
+## Additional resources
+
+- For complete API details, see [reference.md](reference.md)
+- For usage examples, see [examples.md](examples.md)
 ```
 
 ### วิธี Invoke Skills
 
-- **อัตโนมัติ** — CC อาจ invoke เมื่อ description match กับ task
+- **อัตโนมัติ** — Claude code อาจ invoke เมื่อ description match กับ task
 - **ผ่าน prompt** — "Use the changelog skill"
 - **Slash command** — `/my-skill`
 
@@ -64,6 +72,11 @@ Anthropic มี skill สำเร็จรูปสำหรับสร้า
 
 ### Step 1: สำรวจ Skills ที่มีอยู่
 
+> **Run this command**
+> ```
+> /skills
+> ```
+> หรือ
 > **Copy this prompt into Claude Code:**
 > ```
 > List all the skills you have available. For each skill, tell me:

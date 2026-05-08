@@ -4,17 +4,13 @@
 
 เรียนรู้วิธีเชื่อม Claude Code กับเครื่องมือภายนอกผ่าน MCPs
 
-**เมื่อจบ chapter นี้คุณจะได้:**
-- Context7 MCP เชื่อมต่อกับ Claude Code
-- ส่วน "References" ใน docs site ที่ดึงข้อมูลจาก official CC docs
-
 ---
 
 ## Concepts
 
 ### MCP คืออะไร?
 
-**Model Context Protocol** — มาตรฐานการเชื่อม integrations เข้ากับ Claude Code ทำให้ CC interact กับ services ภายนอกได้
+MCP (Model Context Protocol) คือมาตรฐาน open-source สำหรับเชื่อมต่อ AI applications เข้ากับ external system
 
 ### วิธีติดตั้ง MCP
 
@@ -44,11 +40,6 @@ claude mcp add <server-name> --transport <method> <server-url-or-command>
 ```
 /mcp
 ```
-
-### MCP vs Plugins
-
-MCPs ที่อยู่ใน Plugins marketplace จะ manage ผ่าน `/plugins` ไม่ใช่ `/mcp`
-
 ---
 
 ## Steps
@@ -66,7 +57,10 @@ MCPs ที่อยู่ใน Plugins marketplace จะ manage ผ่าน 
 ---
 
 ### Step 2: ติดตั้ง Context7 MCP
-
+> **install from CLI** https://code.claude.com/docs/en/mcp
+> ```
+> claude mcp add --transport http context7 https://mcp.context7.com/mcp
+> ```
 > **Copy this prompt into Claude Code:**
 > ```
 > Help me install the Context7 MCP at the project level.
@@ -102,7 +96,7 @@ MCPs ที่อยู่ใน Plugins marketplace จะ manage ผ่าน 
 > Use Context7 to fetch a summary of Claude Code's main features.
 > Then create a References page in the docs site:
 > - Create frontend/src/pages/References.tsx
-> - Display links to official CC documentation sections
+> - Display links to official Claude Code documentation sections
 > - Add route /references in App.tsx
 > - Add "References" link in Sidebar.tsx
 > ```

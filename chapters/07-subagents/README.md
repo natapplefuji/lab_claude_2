@@ -38,9 +38,9 @@ Claude Code มี default subagents ติดตั้งมาแล้วบ�
 
 ### วิธีสร้าง Subagent
 
-1. **ผ่าน CC interface:** `/agents` → Create
+1. **ผ่าน Claude Code interface:** `/agents` → Create
 2. **สร้างไฟล์เอง:** `.claude/agents/my-agent.md`
-3. **ปรับแต่งต่อเนื่อง:** แก้ไข markdown file ตาม feedback
+3. **ปรับแต่ง:** แก้ไข markdown file ตาม feedback
 
 ### ตัวอย่าง Subagent Markdown
 

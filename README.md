@@ -48,7 +48,6 @@ Playbook นี้สอนการใช้ Claude Code โดยการส�
 ```
 lab_claude_2/
 ├── README.md          ← คุณอยู่ที่นี่
-├── Topic              ← course notes อ้างอิง
 ├── chapters/          ← เนื้อหา playbook ทีละ chapter
 ├── docs/              ← spec และ plan ที่เกิดขึ้นระหว่างเรียน
 ├── frontend/          ← React app (สร้างใน chapter 05)

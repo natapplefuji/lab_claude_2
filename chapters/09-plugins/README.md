@@ -24,14 +24,6 @@ plugin/
 └── agents/       ← subagents ที่ plugin นี้มี
 ```
 
-### Plugin vs Skills (standalone)
-
-| | Plugins | Skills (standalone) |
-|-|---------|-------------------|
-| เหมาะกับ | share กับคนอื่น, ใช้ข้าม projects | ใช้เองใน project เดียว |
-| Install | `/plugins` marketplace | สร้างใน `.claude/skills/` |
-| Hooks config | `hooks/hooks.json` | `settings.json` |
-
 ### Marketplace
 
 ```
@@ -57,7 +49,11 @@ plugin/
 ---
 
 ### Step 2: ติดตั้ง frontend-design Plugin
-
+> **Search ใน Market Place**
+> ```
+> frontend-design
+> ```
+> **หรือ**
 > **Copy this prompt into Claude Code:**
 > ```
 > Install the frontend-design plugin from the marketplace.

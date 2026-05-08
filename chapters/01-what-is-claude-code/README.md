@@ -14,17 +14,9 @@
 
 ### Claude Code คืออะไร?
 
-**สั้นๆ:** เครื่องมือ AI coding แบบ agentic
+Claude Code คือ agentic coding tool ที่อ่าน codebase ของคุณ แก้ไขไฟล์ รันคำสั่ง และทำงานร่วมกับ development tools ของคุณได้ ใช้งานได้ทั้งใน terminal, IDE, desktop app และ browser
 
-**ยาวๆ:** AI agent ที่ทรงพลังและ customize ได้สูง ใช้ทำได้หลายอย่าง:
-
-- **สร้าง code** — เขียน แก้ไข และ refactor code ได้
-- **วางแผนและ brainstorm** — ตอบคำถาม สร้าง spec และ plan ได้
-- **นำทาง codebase** — อ่านและเข้าใจโครงสร้างโปรเจคได้
-- **ดึงข้อมูลจากอินเทอร์เน็ต** — ค้นหาและอ้างอิง docs ได้
-- **รัน terminal commands** — สั่ง git, npm, test ได้เอง
-
-ต่างจาก chatbot ทั่วไปตรงที่ Claude Code **กระทำได้จริง** — ไม่ได้แค่แนะนำ
+ต่างจาก chatbot ทั่วไปตรงที่ Claude Code **Action ได้ Deliver งานออกมาได้** — ไม่ได้แค่chat ตอบกลับมา
 
 ---
 
@@ -37,7 +29,7 @@
 > Introduce yourself. What are you exactly, and what can you do?
 > Give me a short answer (1 sentence) and a detailed answer.
 > List your actual capabilities — what actions can you take
-> in this project folder right now?
+> in this project folder right now? 
 > ```
 >
 > **What this does:** Claude จะอธิบายตัวเองและ list tools ที่มีทั้งหมด
