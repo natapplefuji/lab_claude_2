@@ -49,7 +49,7 @@ Project level override User level เสมอ
 
 ### Memories
 
-Claude จำข้อมูลข้าม sessions ด้วย memory files ใน `.claude/memory/` — จะเรียนรายละเอียดใน chapter 05 ที่สร้าง hooks & settings
+Claude จำข้อมูลข้าม sessions ด้วย memory files ใน `.claude/memory/` — จะเรียนรายละเอียดใน chapter 10 เรื่อง Hooks
 
 ---
 

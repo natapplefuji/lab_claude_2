@@ -116,13 +116,15 @@ When generating content:
 > ```
 > Using this documentation style, write an improved version of
 > the concepts section for Chapter 03 (How Claude Code Works).
-> Save it to chapters/03-how-claude-code-works/README.md,
+> Save it to chapters/03-how-claude-code-works/README.regenerated.md,
 > replacing only the Concepts section.
 > ```
 >
 > **What this does:** ใช้ custom style regenerate content จริงในไซต์
 >
 > **What to watch:** Output style เปลี่ยนวิธีที่ Claude เขียน — เนื้อหาเดิม format ใหม่
+
+> **หมายเหตุ:** prompt นี้บันทึกไปยัง `README.regenerated.md` ไม่ใช่ไฟล์ต้นฉบับ เพื่อให้ chapter 03 ดั้งเดิมยังคงอยู่ครบถ้วน
 
 ---
 
