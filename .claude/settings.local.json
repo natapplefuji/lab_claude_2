@@ -8,7 +8,12 @@
       "Bash(Sort-Object FullName)",
       "Bash(Format-Table -AutoSize)",
       "Bash(npm init *)",
-      "Bash(timeout 5 npx ts-node src/index.ts)"
+      "Bash(timeout 5 npx ts-node src/index.ts)",
+      "Bash(Get-ChildItem -Force)",
+      "Bash(Select-Object Name)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\" -Force)",
+      "PowerShell(ls -Recurse \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\" -Exclude \"node_modules\" | Where-Object { $_.PSIsContainer -or $_.Extension } | Select-Object FullName)",
+      "PowerShell(ls -Recurse \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\\\\src\" | Where-Object { -not $_.PSIsContainer } | Select-Object FullName)"
     ]
   }
 }

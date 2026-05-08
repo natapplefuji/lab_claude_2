@@ -1,0 +1,694 @@
+ ▐▛███▜▌   Claude Code v2.1.133
+▝▜█████▛▘  Sonnet 4.6 · Claude Pro
+  ▘▘ ▝▝    ~\Learning_project\lab_claude_2
+
+❯ I want to build the main layout for the docs site. It should have:            
+  - A fixed sidebar on the left showing chapter links                           
+  - A main content area on the right                                            
+  - A header with the site title and a search bar                               
+                                                                                
+  Plan this out before building anything.                                       
+  Save Plan at docs/my-plan                                                     
+
+● I'll check for relevant skills before planning this layout.
+
+● Skill(superpowers:brainstorming)
+  ⎿  Successfully loaded skill
+
+● Using brainstorming skill to explore intent and design this layout before
+  planning. Let me first explore the project context.
+
+● Now let me explore the existing project state.
+
+● Explore(Explore project frontend and chapter context)
+  ⎿  Done (15 tool uses · 33.5k tokens · 44s)
+  (ctrl+o to expand)
+
+● Good context gathered. The frontend has no layout components yet — components/
+   is empty and App.tsx has minimal routing with only 2 routes.
+
+  Some of what we're working on might be easier to explain if I can show it to
+  you in a web browser. I can put together mockups, diagrams, and layout
+  comparisons as we go. This feature is still new and can be token-intensive.
+  Want to try it? (Requires opening a local URL)
+✻ Sautéed for 1m 17s
+
+❯ No                                                                            
+
+● No problem. First clarifying question:
+
+  The sidebar needs to show chapter links — should it load them from the backend
+   API (GET /api/chapters) dynamically, or should the chapter list be hardcoded
+  in the frontend for now?
+
+✻ Cooked for 6s
+
+❯ yes                                                                           
+
+● Got it — sidebar loads chapters from GET /api/chapters dynamically.
+
+  Next question: should clicking a chapter link in the sidebar navigate to a 
+  chapter detail page (e.g. /chapters/1), or just scroll/highlight within a
+  single page?
+
+✻ Crunched for 5s
+
+❯ click to navigate                                                             
+
+● Noted — clicking navigates to /chapters/:id.
+
+  Last question: for the search bar in the header, should it filter the sidebar
+  chapter list in real-time as you type, or is it a placeholder for now (no
+  functionality yet)?
+
+✻ Sautéed for 2s
+
+❯  should it filter the sidebar chapter list in real-time as you type           
+
+● Good. Here are 3 approaches for how to wire the layout together — the main
+  decision point is where search state and chapter data live:
+
+  ---
+  Option A — Layout owns everything (Recommended)
+  Layout.tsx fetches chapters from the API and holds the search query state. It
+  passes filtered chapters down to Sidebar and passes the search value + setter
+  down to Header. Simple, co-located, no external state management needed.
+
+  Tradeoff: Layout is slightly more complex, but everything is in one place and
+  easy to follow.
+
+  ---
+  Option B — Sidebar owns chapter data, Header owns search
+  Sidebar fetches its own chapters; Header owns the search input. They
+  communicate via a shared state lifted into Layout only for the filter value.
+
+  Tradeoff: Splits responsibilities more but creates awkward prop-passing just
+  to connect Header's input to Sidebar's list.
+
+  ---
+  Option C — Context-based (React Context)
+  A ChapterContext provides chapters + search state globally. Any component can
+  consume it without prop-drilling.
+
+  Tradeoff: Overkill for this size app. Adds complexity without benefit when all
+   consumers are already siblings inside Layout.
+
+  ---
+  My recommendation is Option A — Layout owns both the chapter fetch and the
+  search state, passes down to Header and Sidebar. It's the simplest structure
+  that works cleanly for this scope.
+
+  Does Option A work for you?
+
+✻ Worked for 13s
+
+❯ Option A                                                                      
+
+● Architecture
+
+  Four files to create/modify:
+
+  - frontend/src/components/Layout.tsx — root shell, fetches chapters from GET 
+  /api/chapters, holds searchQuery state, renders Header + Sidebar + <Outlet />
+  - frontend/src/components/Header.tsx — fixed top bar with site title ("Claude
+  Code Docs") and a controlled search <input> wired to Layout's setSearchQuery
+  - frontend/src/components/Sidebar.tsx — fixed left panel, receives filtered
+  chapter list as props, renders <NavLink> per chapter pointing to /chapters/:id
+  - frontend/src/App.tsx — updated to wrap all routes inside <Layout /> using
+  react-router-dom's nested route pattern
+
+  Data flows: Layout fetches → filters by searchQuery → passes filtered list to
+  Sidebar. Layout passes searchQuery + setter to Header.
+
+  Does this architecture look right so far?
+
+✻ Sautéed for 8s
+
+❯ yes please write plan now                                                     
+
+● Writing the plan now.
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  Tool use rejected
+
+● I'll save the plan to docs/my-plan.md in the project now.
+
+● Write(docs\my-plan.md)
+  ⎿  Wrote 107 lines to docs\my-plan.md
+      2 # Main Layout Plan — Claude Code Docs Site
+      3 ## Context
+      5 The docs site frontend (`frontend/`) currently has minimal routin
+        g: two routes (`/` and `/how-it-works`) with no shared layout wra
+        pper and an empty `components/` directory. The goal is to build t
+         header with a search bar, and a main content area — so all pages
+         share a consistent structure.
+      7 ---
+      8 
+      9 ## Design
+     … +124 lines (ctrl+o to expand)
+
+● Plan saved to docs/my-plan.md. Ready to proceed with implementation whenever
+  you are.
+
+✻ Crunched for 1m 29s
+
+❯ /export                                                                       
+  ⎿  Export cancelled
+
+❯ Build the main layout for the docs site:                                      
+  1. Create Layout.tsx component with: fixed sidebar (left),                    
+     main content area (right), header with title + search placeholder          
+  2. Create Sidebar.tsx that fetches GET /api/chapters and renders links        
+  3. Update App.tsx to wrap all routes in Layout                                
+  4. Add basic CSS — no framework, just clean minimal styles Refer from my plan 
+   file                                                                         
+  c:\Users\user\Learning_project\lab_claude_2\docs\my-plan\plan-for-layout.md   
+
+● Skill(superpowers:test-driven-development)
+  ⎿  Successfully loaded skill
+
+● Let me check if there's a test setup in the frontend before starting.
+
+  Read 1 file (ctrl+o to expand)
+  ⎿  Loaded frontend\CLAUDE.md
+
+● No test setup exists in the frontend. The TDD skill requires tests before
+  writing production code. For React components, I'd need to add Vitest + React 
+  Testing Library first.
+
+● User answered Claude's questions:
+  ⎿  · This is a learning project with no test setup yet. Do you want to follow 
+     TDD (I'll add Vitest + React Testing Library and write tests first), or 
+     skip tests for this chapter and build the layout directly? → Skip tests, 
+     build directly
+
+● Building directly. Let me read the existing files first.
+
+  Read 2 files (ctrl+o to expand)
+
+● Good. Now I'll build all the files. Let me create them in parallel.
+
+● Write(frontend\src\components\Header.tsx)
+  ⎿  Wrote 19 lines to frontend\src\components\Header.tsx
+       2   searchQuery: string {
+       3   onSearchChange: (value: string) => void
+       4 }
+       5 
+       6 export default function Header({ searchQuery, onSearchChange }: 
+       7   return (s) {
+       8     <header className="layout-header">
+       9       <span className="layout-header-title">Claude Code Docs</sp
+         an>
+      10       <input
+     … +10 lines (ctrl+o to expand)
+
+● Write(frontend\src\components\Sidebar.tsx)
+  ⎿  Wrote 23 lines to frontend\src\components\Sidebar.tsx
+       1 import { NavLink } from 'react-router-dom'
+       2 
+       3 interface Chapter {
+       4   id: number
+       5   title: string
+       6   description?: string
+       7 }
+       8 
+       9 interface SidebarProps {
+      10   chapters: Chapter[]
+     … +13 lines (ctrl+o to expand)
+
+● Write(frontend\src\components\Layout.tsx)  ⎿  Wrote 36 lines to frontend\src\components\Layout.tsx
+       1 import { useState, useEffect } from 'react'
+       2 import { Outlet } from 'react-router-dom'
+       3 import Header from './Header'
+       4 import Sidebar from './Sidebar'
+       5 
+       6 interface Chapter {
+       7   id: number
+       8   title: string
+       9   description?: string
+      10 }
+     … +27 lines (ctrl+o to expand)
+
+● Write(frontend\src\pages\ChapterDetail.tsx)
+  ⎿  Wrote 6 lines to frontend\src\pages\ChapterDetail.tsx
+      1 import { useParams } from 'react-router-dom'
+      2 
+      3 export default function ChapterDetail() {
+      4   const { id } = useParams()
+      5   return <h1>บทที่ {id}</h1>
+      6 }
+
+● Now update App.tsx and index.css:
+
+● Write(frontend\src\App.tsx)
+  ⎿  Added 7 lines, removed 9 lines
+       1  import { BrowserRouter, Routes, Route } from 'react-router-dom'
+       2 +import Layout from './components/Layout'                       
+       3  import HowItWorks from './pages/HowItWorks'
+       4 +import ChapterDetail from './pages/ChapterDetail'              
+       5  import './App.css'
+       6  
+       7  function App() {
+       8    return (
+       9      <BrowserRouter>
+      10        <Routes>
+       9 -        <Route                                                 
+      10 -          path="/"                                             
+      11 -          element={                                            
+      12 -            <main>                                             
+      13 -              <h1>Claude Code Playbook</h1>                    
+      14 -            </main>                                            
+      15 -          }                                                    
+      16 -        />                                                     
+      17 -        <Route path="/how-it-works" element={<HowItWorks />} />
+      11 +        <Route element={<Layout />}>                           
+      12 +          <Route path="/" element={<main className="layout-main
+         +"><h1>Claude Code Playbook</h1></main>} />                     
+      13 +          <Route path="/how-it-works" element={<HowItWorks />} 
+         +/>                                                             
+      14 +          <Route path="/chapters/:id" element={<ChapterDetail /
+         +>} />                                                          
+      15 +        </Route>                                               
+      16        </Routes>
+      17      </BrowserRouter>
+      18    )
+
+❯ i dont want to plan anymore please build 
+
+● Already building — just finishing up. Let me fix a bug in App.tsx (the home
+  route content doesn't need its own <main> wrapper since Layout provides that)
+  and add the CSS.
+
+● Update(frontend\src\App.tsx)
+  ⎿  Added 1 line, removed 1 line
+       9      <BrowserRouter>
+      10        <Routes>
+      11          <Route element={<Layout />}>
+      12 -          <Route path="/" element={<main className="layout-main
+         -"><h1>Claude Code Playbook</h1></main>} />                     
+      12 +          <Route path="/" element={<h1>Claude Code Playbook</h1
+         +>} />                                                          
+      13            <Route path="/how-it-works" element={<HowItWorks />} 
+          />
+      14            <Route path="/chapters/:id" element={<ChapterDetail /
+          >} />
+      15          </Route>
+
+● Now add the layout CSS and update #root to full-width:
+
+● Update(frontend\src\index.css)
+  ⎿  Added 82 lines, removed 7 lines
+       51  }
+       52  
+       53  #root {
+       54 -  width: 1126px;                                              
+       55 -  max-width: 100%;                                            
+       56 -  margin: 0 auto;                                             
+       57 -  text-align: center;                                         
+       58 -  border-inline: 1px solid var(--border);                     
+       54 +  width: 100%;                                                
+       55    min-height: 100svh;
+       56 +}                                                             
+       57 +                                                              
+       58 +/* Layout shell */                                            
+       59 +.layout-header {                                              
+       60 +  position: fixed;                                            
+       61 +  top: 0;                                                     
+       62 +  left: 0;                                                    
+       63 +  right: 0;                                                   
+       64 +  height: 60px;                                               
+       65 +  background: var(--bg);                                      
+       66 +  border-bottom: 1px solid var(--border);                     
+       67    display: flex;
+       61 -  flex-direction: column;                                     
+       62 -  box-sizing: border-box;                                     
+       68 +  align-items: center;                                        
+       69 +  padding: 0 24px;                                            
+       70 +  gap: 16px;                                                  
+       71 +  z-index: 100;                                               
+       72  }
+       73  
+       74 +.layout-header-title {                                        
+       75 +  font-family: var(--heading);                                
+       76 +  font-weight: 600;                                           
+       77 +  font-size: 18px;                                            
+       78 +  color: var(--text-h);                                       
+       79 +  white-space: nowrap;                                        
+       80 +  flex-shrink: 0;                                             
+       81 +  letter-spacing: -0.3px;                                     
+       82 +}                                                             
+       83 +                                                              
+       84 +.layout-header-search {                                       
+       85 +  flex: 1;                                                    
+       86 +  max-width: 300px;                                           
+       87 +  padding: 6px 12px;                                          
+       88 +  border: 1px solid var(--border);                            
+       89 +  border-radius: 6px;                                         
+       90 +  background: var(--code-bg);                                 
+       91 +  color: var(--text);                                         
+       92 +  font-family: var(--sans);                                   
+       93 +  font-size: 14px;                                            
+       94 +  outline: none;                                              
+       95 +}                                                             
+       96 +                                                              
+       97 +.layout-header-search:focus {                                 
+       98 +  border-color: var(--accent-border);                         
+       99 +}                                                             
+      100 +                                                              
+      101 +.layout-sidebar {                                             
+      102 +  position: fixed;                                            
+      103 +  top: 60px;                                                  
+      104 +  left: 0;                                                    
+      105 +  width: 240px;                                               
+      106 +  height: calc(100vh - 60px);                                 
+      107 +  border-right: 1px solid var(--border);                      
+      108 +  overflow-y: auto;                                           
+      109 +  padding: 12px 0;                                            
+      110 +  background: var(--bg);                                      
+      111 +}                                                             
+      112 +                                                              
+      113 +.layout-sidebar a {                                           
+      114 +  display: block;                                             
+      115 +  padding: 8px 20px;                                          
+      116 +  color: var(--text);                                         
+      117 +  text-decoration: none;                                      
+      118 +  font-size: 14px;                                            
+      119 +  transition: color 0.15s, background 0.15s;                  
+      120 +}                                                             
+      121 +                                                              
+      122 +.layout-sidebar a:hover {                                     
+      123 +  color: var(--text-h);                                       
+      124 +  background: var(--accent-bg);                               
+      125 +}                                                             
+      126 +                                                              
+      127 +.layout-sidebar a.active {                                    
+      128 +  color: var(--accent);                                       
+      129 +  background: var(--accent-bg);                               
+      130 +  font-weight: 500;                                           
+      131 +}                                                             
+      132 +                                                              
+      133 +.layout-main {                                                
+      134 +  margin-top: 60px;                                           
+      135 +  margin-left: 240px;                                         
+      136 +  padding: 32px;                                              
+      137 +  min-height: calc(100vh - 60px);                             
+      138 +}                                                             
+      139 +                                                              
+      140  body {
+      141    margin: 0;
+      142  }
+
+● All files are done. Here's a summary of what was built:
+
+  Created:
+  - src/components/Header.tsx — fixed top bar, title + search input
+  - src/components/Sidebar.tsx — fixed left panel, renders NavLinks from chapter
+   list
+  - src/components/Layout.tsx — fetches chapters from /api/chapters, holds
+  search state, filters and passes down to Header/Sidebar, wraps content with
+  <Outlet />
+  - src/pages/ChapterDetail.tsx — placeholder page for /chapters/:id
+
+  Modified:
+  - src/App.tsx — all routes now nested inside <Layout />
+  - src/index.css — #root changed to full-width, layout CSS classes added
+
+  To test it: cd frontend && npm run dev then open http://localhost:5173. The
+  sidebar will be empty until the backend's GET /api/chapters is running on port
+   3001.
+
+✻ Cogitated for 1m 47s
+
+❯ Update the HomePage component to:                                             
+  - Show "Claude Code Playbook" as the main title                               
+  - Fetch and display all 13 chapters as cards from GET /api/chapters           
+  - Each card shows: chapter number, title, and what you'll learn               
+  - Clicking a card navigates to /chapters/:slug                                
+                                                                                
+  Also add GET /api/chapters to the backend if it doesn't exist yet.            
+  It should read the chapters/ folder and return chapter metadata.              
+
+● Let me explore the backend and chapters structure first.
+
+● Explore(Explore backend and chapters folder structure)
+  ⎿  Done (20 tool uses · 31.0k tokens · 1m 35s)
+  (ctrl+o to expand)
+
+● Let me read a few chapter READMEs to understand the exact metadata format.
+
+  Read 3 files (ctrl+o to expand)
+  ⎿  Loaded backend\CLAUDE.md
+
+● Good, I have everything I need. Let me build it all now.
+
+● Write(backend\src\routes\chapters.ts)
+  ⎿  Wrote 68 lines to backend\src\routes\chapters.ts
+       1 import { Router } from 'express'
+       2 import fs from 'fs'
+       3 import path from 'path'
+       4 
+       5 const router = Router()
+       6 
+       7 const CHAPTERS_DIR = path.join(__dirname, '../../../chapters')
+       8 
+       9 interface Chapter {
+      10   id: number
+     … +61 lines (ctrl+o to expand)
+
+● Write(backend\src\index.ts)
+  ⎿  Added 17 lines, removed 8 lines
+       1 -import express from 'express';                                 
+       1 +import express from 'express'                                  
+       2 +import chaptersRouter from './routes/chapters'                 
+       3  
+       3 -const app = express();                                         
+       4 -const PORT = 3001;                                             
+       4 +const app = express()                                          
+       5 +const PORT = 3001                                              
+       6  
+       6 -app.use(express.json());                                       
+       7 +app.use(express.json())                                        
+       8  
+       9 +app.use((_req, res, next) => {                                 
+      10 +  res.setHeader('Access-Control-Allow-Origin', 'http://localhos
+         +t:5173')                                                       
+      11 +  res.setHeader('Access-Control-Allow-Methods', 'GET')         
+      12 +  next()                                                       
+      13 +})                                                             
+      14 +                                                               
+      15  app.get('/health', (_req, res) => {
+       9 -  res.json({ status: 'ok' });                                  
+      10 -});                                                            
+      16 +  res.json({ status: 'ok' })                                   
+      17 +})                                                             
+      18  
+      19 +app.use('/api/chapters', chaptersRouter)                       
+      20 +                                                               
+      21  app.listen(PORT, () => {
+      13 -  console.log(`Server running on http://localhost:${PORT}`);   
+      14 -});                                                            
+      22 +  console.log(`Server running on http://localhost:${PORT}`)    
+      23 +})                                                             
+
+● Now the frontend — HomePage, updated routing, and CSS:
+
+● Write(frontend\src\pages\HomePage.tsx)
+  ⎿  Wrote 57 lines to frontend\src\pages\HomePage.tsx
+       1 import { useEffect, useState } from 'react'
+       2 import { useNavigate } from 'react-router-dom'
+       3 
+       4 interface Chapter {
+       5   id: number
+       6   slug: string
+       7   title: string
+       8   description: string
+       9   learn: string[]
+      10 }
+     … +50 lines (ctrl+o to expand)
+
+● Write(frontend\src\pages\ChapterDetail.tsx)
+  ⎿  Added 2 lines, removed 2 lines
+      1  import { useParams } from 'react-router-dom'
+      2  
+      3  export default function ChapterDetail() {
+      4 -  const { id } = useParams()                                    
+      5 -  return <h1>บทที่ {id}</h1>                                      
+      4 +  const { slug } = useParams()                                  
+      5 +  return <h1>บทที่: {slug}</h1>                                   
+      6  }
+
+● Write(frontend\src\App.tsx)
+  ⎿  Added 3 lines, removed 2 lines
+      1  import { BrowserRouter, Routes, Route } from 'react-router-dom'
+      2  import Layout from './components/Layout'
+      3 +import HomePage from './pages/HomePage'                         
+      4  import HowItWorks from './pages/HowItWorks'
+      5  import ChapterDetail from './pages/ChapterDetail'
+      6  import './App.css'
+     ...
+      10      <BrowserRouter>
+      11        <Routes>
+      12          <Route element={<Layout />}>
+      12 -          <Route path="/" element={<h1>Claude Code Playbook</h1
+         ->} />                                                          
+      13 +          <Route path="/" element={<HomePage />} />            
+      14            <Route path="/how-it-works" element={<HowItWorks />} 
+          />
+      14 -          <Route path="/chapters/:id" element={<ChapterDetail /
+         ->} />                                                          
+      15 +          <Route path="/chapters/:slug" element={<ChapterDetail
+         + />} />                                                        
+      16          </Route>
+      17        </Routes>
+      18      </BrowserRouter>
+
+● Update Layout and Sidebar to use slug for links:
+
+● Update(frontend\src\components\Layout.tsx)  ⎿  Added 1 line
+       5  
+       6  interface Chapter {
+       7    id: number
+       8 +  slug: string                                                 
+       9    title: string
+      10    description?: string
+      11  }
+
+● Write(frontend\src\components\Sidebar.tsx)
+  ⎿  Added 2 lines, removed 1 line
+      2  
+      3  interface Chapter {
+      4    id: number
+      5 +  slug: string                                                  
+      6    title: string
+      7    description?: string
+      8  }
+     ...
+      15    return (
+      16      <nav className="layout-sidebar">
+      17        {chapters.map(ch => (
+      17 -        <NavLink key={ch.id} to={`/chapters/${ch.id}`}>        
+      18 +        <NavLink key={ch.id} to={`/chapters/${ch.slug}`}>      
+      19            {ch.title}
+      20          </NavLink>
+      21        ))}
+
+● Now add the card CSS to index.css:
+
+● Update(frontend\src\index.css)
+  ⎿  Added 85 lines
+      184    padding: 4px 8px;
+      185    background: var(--code-bg);
+      186  }
+      187 +                                                              
+      188 +/* HomePage */                                                
+      189 +.home {                                                       
+      190 +  padding: 40px 32px;                                         
+      191 +}                                                             
+      192 +                                                              
+      193 +.home-title {                                                 
+      194 +  margin: 0 0 8px;                                            
+      195 +  font-size: 40px;                                            
+      196 +  letter-spacing: -1px;                                       
+      197 +}                                                             
+      198 +                                                              
+      199 +.home-subtitle {                                              
+      200 +  color: var(--text);                                         
+      201 +  margin: 0 0 40px;                                           
+      202 +  font-size: 16px;                                            
+      203 +}                                                             
+      204 +                                                              
+      205 +.chapter-grid {                                               
+      206 +  display: grid;                                              
+      207 +  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+          +;                                                             
+      208 +  gap: 16px;                                                  
+      209 +}                                                             
+      210 +                                                              
+      211 +.chapter-card {                                               
+      212 +  border: 1px solid var(--border);                            
+      213 +  border-radius: 10px;                                        
+      214 +  padding: 20px;                                              
+      215 +  cursor: pointer;                                            
+      216 +  transition: border-color 0.15s, box-shadow 0.15s;           
+      217 +  text-align: left;                                           
+      218 +}                                                             
+      219 +                                                              
+      220 +.chapter-card:hover {                                         
+      221 +  border-color: var(--accent-border);                         
+      222 +  box-shadow: var(--shadow);                                  
+      223 +}                                                             
+      224 +                                                              
+      225 +.chapter-number {                                             
+      226 +  font-family: var(--mono);                                   
+      227 +  font-size: 12px;                                            
+      228 +  color: var(--accent);                                       
+      229 +  font-weight: 600;                                           
+      230 +  letter-spacing: 1px;                                        
+      231 +}                                                             
+      232 +                                                              
+      233 +.chapter-title {                                              
+      234 +  margin: 6px 0 8px;                                          
+      235 +  font-size: 17px;                                            
+      236 +  line-height: 130%;                                          
+      237 +  letter-spacing: -0.2px;                                     
+      238 +}                                                             
+      239 +                                                              
+      240 +.chapter-description {                                        
+      241 +  font-size: 14px;                                            
+      242 +  color: var(--text);                                         
+      243 +  margin: 0 0 12px;                                           
+      244 +  line-height: 150%;                                          
+      245 +}                                                             
+      246 +                                                              
+      247 +.chapter-learn {                                              
+      248 +  list-style: none;                                           
+      249 +  padding: 0;                                                 
+      250 +  margin: 0;                                                  
+      251 +  display: flex;                                              
+      252 +  flex-direction: column;                                     
+      253 +  gap: 4px;                                                   
+      254 +}                                                             
+      255 +                                                              
+      256 +.chapter-learn li {                                           
+      257 +  font-size: 13px;                                            
+      258 +  color: var(--text);                                         
+      259 +  padding-left: 16px;                                         
+      260 +  position: relative;                                         
+      261 +  line-height: 140%;                                          
+      262 +}                                                             
+      263 +                                                              
+      264 +.chapter-learn li::before {                                   
+      265 +  content: '→';                                               
+      266 +  position: absolute;                                         
+      267 +  left: 0;                                                    
+      268 +  color: var(--accent);                                       
+      269 +  font-size: 11px;                                            
+      270 +  top: 1px;                                                   
+      271 +}                                                             
+
+● Everything is done. Here's what was built:
+
+  Backend:
+  - src/routes/chapters.ts — reads chapters/ directory, parses each README for
+  id, slug, title, description, and learn items, returns JSON array
+  - src/index.ts — registers /api/chapters route + CORS header for
+  localhost:5173
+
+  Frontend:
+  - src/pages/HomePage.tsx — fetches chapters, renders a responsive card grid
+  with chapter number, title, description, and up to 3 learn items; clicking
+  navigates to /chapters/:slug
+  - src/pages/ChapterDetail.tsx — updated to use slug param
+  - src/App.tsx — route changed to /chapters/:slug, now imports HomePage
+  - src/components/Layout.tsx + Sidebar.tsx — Chapter interface updated with
+  slug, NavLinks use slug
+  - src/index.css — chapter card styles added
+
+  To test: start both servers, then visit http://localhost:5173:
+  # Terminal 1
+  cd backend && npx ts-node src/index.ts
+
+  # Terminal 2
+  cd frontend && npm run dev
+
+✻ Crunched for 2m 37s
