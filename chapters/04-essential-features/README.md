@@ -82,7 +82,8 @@
 > - A main content area on the right
 > - A header with the site title and a search bar
 >
-> Plan this out before building anything.
+> Plan this out before building anything. 
+> Save Plan at docs/my-plan
 > ```
 >
 > **What this does:** ใน Plan mode Claude จะวางแผนก่อน implement
