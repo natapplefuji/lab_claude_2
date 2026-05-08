@@ -1,0 +1,214 @@
+Claude Code Course
+1 - What is Claude Code?
+Note: these notes are linked to in the description ⤵️
+SHORT: An agentic AI coding tool
+LONG: A super powerful & customizable AI agent that you can use for a LOT of things
+Create code
+Create plans & brainstorm & answer questions
+Navigate codebase
+Fetch info from the internet
+Run terminal commands
+What we're doing in this course
+Sad note....
+Call To Action:
+2 - Installation & Setup
+Sign up for an account: at https://www.anthropic.com/claude-code
+Install CC via the command line
+IDE extension?
+On the web?
+Desktop version?
+Pete's Recommendation = Use the CLI
+FIRST STEPS:
+Navigate to project folder
+run 'claude'
+Create a CLAUDE.md file (/init command)
+CTA
+Drop me an emoji
+Get CC installed & ready to run
+3 - How Claude Code works (DON'T skip this)
+Operates out of the project folder
+Context Window (/context)
+Limits (/config)
+https://support.claude.com/en/articles/9797557-usage-limit-best-practices
+Thinking
+User vs Project level
+Memories
+CTA
+drop PHAT EMOJIES 😎😎😎😎😎😎
+4 - Essential Features
+Accessing Commands & Settings
+Models
+Sub-agents can use a different model!
+Modes (Shift-Tab)
+Beginners = planning mode for any larger feature
+Everybody else = "single source of truth" file (see the next video!!)
+Adding Context
+@ to tag files
+Images = drag-n-drop into the terminal, or paste with "control-v", etc
+Compact
+Esc-Esc (important!)
+OTHER COMMANDS
+/chrome = toggles the CC Chrome extension
+/copy = copies CC's last response to the clipboard!
+/export = exports the entire chat to a file
+/help = nice help dialog
+/ide = checks your IDE extension status
+/keybindings = exactly what it sounds like
+/permissions = manage which tools CC will use
+/rename = renames the conversation
+/resume = pick up past conversations
+/security-review = analyzes pending changes
+/theme = change light vs dark mode
+/vim = toggle vim editing mode
+Control-L = keyboard shortcut to clear the current message you're typing
+.Claude folder
+5 - A fool-proof Claude Code workflow
+1 - plan
+2 - code
+3 - test
+4 - document
+REPEAT...
+CC workflow.png
+CC workflow.png
+Resource: https://youtu.be/yoNfGJ0ZX00
+6 - Demo: Chrome Extension game
+Fun "tamagotchi-style" game
+Non-Claude Code thing I did = ask ChatGPT if it's even possible, and created a spec.md file
+7 - MCPs
+"Model Context Protocol"
+Integrations you connect to CC, allowing them to interact
+MCP servers to get started
+How to install MCP servers
+1 - SCOPE: You can install these on a project level OR on a user level!!
+2 - RUN THE COMMAND: 90% of MCPs will simply give you the terminal command--but you'll have to tweak it.
+'claude mcp add'....
+....plus all the rest of the details (transport method, SERVER url, etc)
+Which installation method? (http vs SSE vs local?)
+3 - ADDITIONAL SETUP, API KEYS, ETC: - You might have to integrate the connection.
+4 - /MCP TO TEST: and view, enable/disable, etc.
+Docs: https://code.claude.com/docs/en/mcp
+Use 👉 tell your AI to use them ;)
+NOTE: You can try searching the "Plugins" marketplace as well. Many of these are MCPs--BUT they aren't managed under /mcp! They're under /plugins
+8 - Subagents
+What are subagents?
+Specialized one-off agents that the MAIN CC agent can "call" at will
+accessible via /agents
+Why are they useful?
+Use their OWN CONTEXT WINDOW
+Can use different AI models
+Can use separate tool permissions, etc
+Can use skills & hooks
+CC already has some default sub-agents installed!
+Using subagents
+Simply tell CC to use them. It's rare it'll use it automatically.
+Can also use "@" to select them, specifically
+Creating subagents
+1 - Use the CC interface!
+2 - Create manually in .claude/agents/some-agent.md
+3 - Continue editing & tweaking them over time
+DropCat Returns
+git specialist(?)
+https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/07-specialized-domains/game-developer.md
+retro game designer
+Karen - https://github.com/darcyegb/ClaudeCodeAgents
+9 - Skills
+Helpful resource: https://github.com/anthropics/skills?tab=readme-ov-file)
+What are skills?
+A "training document"
+"Skills are modular, self-contained packages that extend Claude's capabilities by providing specialized knowledge, workflows, and tools. Think of them as "onboarding guides" for specific domains or tasks—they transform Claude from a general-purpose agent into a specialized agent equipped with procedural knowledge that no model can fully possess."
+https://code.claude.com/docs/en/skills
+2 Types of Skills...
+Reference - knowledge & preferences that CC would never know
+Tasks - step-by-step instructions
+Anatomy of a skill
+Has it's own folder
+SKILL.md must be there
+Frontmatter includes...
+Name = what the slash command will be
+Description = helps CC understand WHEN to use the skill!
+Allowed tools + arguments + model + way more
+Supporting files
+/examples.md
+/scripts/some-script.py
+How to use/invoke skills:
+Automatically = sometimes happens.
+You prompt CC to use a skill.
+Can be triggered via slash command!
+AGENTS of course*
+Two drastically different ways to do this: https://code.claude.com/docs/en/skills#run-skills-in-a-subagent
+NOTE: You can restrict this in the SKILL.md frontmatter
+Example skills:
+"changelog"
+Anthropic's own Skill-Creator Skill: https://github.com/anthropics/skills/tree/main/skills/skill-creator
+Alternative ⤵️ https://github.com/glittercowboy/taches-cc-resources?tab=readme-ov-file
+frontend-design plugin (from the /plugin command)
+Superpower: https://github.com/obra/superpowers/tree/main
+ALSO a "superpowers" plugin in the official Anthropic plugin marketplace
+DropCat Returns
+10 - Plugins
+What are plugins?
+Basically just skills, hooks, & agents that you can bundle
+Plus you can find them on Marketplaces!
+When to use...
+Sharing with people other than yourself
+Using across multiple projects
+DropCat Returns
+SUPERPOWERS: https://github.com/obra/superpowers/tree/main
+11 - Hooks
+What are hooks?
+Events
+Matchers (aka 'tools allowed' filter):
+Example hooks
+How to create hooks
+/hooks brings up an interface to create them...
+Manually add in settings.json (project & user level)
+DIFFERENT for plugins! hooks/hooks.json
+Have CC code your hook ;)
+DropCat Returns
+CC should meow at me every time it needs me...
+12 - DropCat Returns
+13 - Chrome Extension
+How to install:
+Getting started guide: https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome
+Docs: https://code.claude.com/docs/en/chrome
+Install the "Claude" Chrome Extension: https://chromewebstore.google.com/publisher/anthropic/u308d63ea0533efcf7ba778ad42da7390
+Run /chrome in CC to connect
+Tell CC to use the browser
+Note: You can also set site-specific permissions in the Extension settings
+What can we use this for?
+Live debugging: read console errors and DOM state directly, then fix the code that caused them
+Design verification: build a UI from a Figma mock, then open it in the browser to verify it matches
+Web app testing: test form validation, check for visual regressions, or verify user flows
+Authenticated web apps: interact with Google Docs, Gmail, Notion, or any app you’re logged into without API connectors
+Data extraction: pull structured information from web pages and save it locally
+Task automation: automate repetitive browser tasks like data entry, form filling, or multi-site workflows
+Session recording: record browser interactions as GIFs to document or share what happened
+14 - Non-code Use (Output Styles)
+Output Styles
+https://code.claude.com/docs/en/output-styles
+Essentially removes the default "SYSTEM PROMPT" that makes CC a "coding" agent
+2 additional built-in output modes!
+Explanatory
+Learning
+/output-style
+Create your own in .claude/output-styles/something.md
+Ideas
+15 - /Insights
+/insights to generate a helpful report on your CC usage!
+I believe you can run this from any project folder, etc.
+16 - Worktrees
+More info in their docs!
+WHAT: separate working directory with its own files and branch that shares the same repository history, so you can have Claude working on one task without interfering with another.
+WHY: Multiple CC sessions in parallel—each with isolated file changes—so you can work on a feature in one while fixing a bug in another, and changes don't collide until you explicitly merge them.
+USE:
+1 - Tell CC to use worktrees 😉
+2 - explicitly START a session with "claude --worktree [optional-name]"
+3 - SUBAGENTS: New frontmatter option = isolation: worktree
+TIP: Add .claude/worktrees/ to your .gitignore to prevent worktree contents from appearing as untracked files in your main repository.
+CLEANUP:
+git merge/rebase back the branches
+have CC do it
+"help me resolve merge conflicts"
+HELPFUL:
+git worktree list
+git worktree remove ../some-feature
