@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import HowItWorks from './pages/HowItWorks'
 import './App.css'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
             </main>
           }
         />
+        <Route path="/how-it-works" element={<HowItWorks />} />
       </Routes>
     </BrowserRouter>
   )
