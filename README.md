@@ -21,13 +21,19 @@ Playbook นี้สอนการใช้ Claude Code โดยการส�
 
 | # | Chapter | เรียนอะไร | เพิ่มอะไรใน project |
 |---|---------|-----------|-------------------|
-| 00 | [Getting Started](chapters/00-getting-started/README.md) | Claude Code คืออะไร, ติดตั้ง, คำสั่งพื้นฐาน | สร้าง folder structure ทั้งหมด |
-| 01 | [Core Workflow](chapters/01-core-workflow/README.md) | brainstorming → plan → implement | React app + Express server + homepage |
-| 02 | [Skills & Superpowers](chapters/02-skills-superpowers/README.md) | Slash commands, skills | Sidebar navigation + chapter pages |
-| 03 | [Multi-Agent](chapters/03-multi-agent/README.md) | Parallel agents, worktrees | Search feature |
-| 04 | [Claude API](chapters/04-claude-api/README.md) | Anthropic SDK, caching, streaming | "Ask Claude" widget |
-| 05 | [Memory System](chapters/05-memory-system/README.md) | Memory files, cross-session context | Progress tracking |
-| 06 | [Hooks & Settings](chapters/06-hooks-settings/README.md) | Hooks, settings.json | Automated behaviors |
+| 01 | [What is Claude Code?](chapters/01-what-is-claude-code/README.md) | CC คืออะไร ทำอะไรได้บ้าง | spec.md สำหรับ project ทั้งหมด |
+| 02 | [Installation & Setup](chapters/02-installation-setup/README.md) | ติดตั้ง, CLI vs IDE, CLAUDE.md | CLAUDE.md + โครงสร้าง frontend/backend |
+| 03 | [How Claude Code Works](chapters/03-how-claude-code-works/README.md) | Context window, limits, thinking, memories | หน้า "How CC Works" ใน docs site |
+| 04 | [Essential Features](chapters/04-essential-features/README.md) | Models, modes, @ context, commands | Main layout + homepage |
+| 05 | [Workflow](chapters/05-workflow/README.md) | plan → code → test → document | React app + Express server |
+| 06 | [MCPs](chapters/06-mcps/README.md) | Model Context Protocol, วิธีติดตั้ง | เชื่อม Context7 MCP + References section |
+| 07 | [Subagents](chapters/07-subagents/README.md) | Subagents คืออะไร, วิธีสร้างและใช้ | Search feature ด้วย parallel agents |
+| 08 | [Skills](chapters/08-skills/README.md) | Skill anatomy, skill-creator | Changelog page จาก custom skill |
+| 09 | [Plugins](chapters/09-plugins/README.md) | Plugins คืออะไร, marketplace | ปรับ UI ด้วย frontend-design plugin |
+| 10 | [Hooks](chapters/10-hooks/README.md) | Events, matchers, settings.json | Auto-lint + format hook |
+| 11 | [Output Styles](chapters/11-output-styles/README.md) | Output modes, custom styles | Custom style + regenerate docs |
+| 12 | [/Insights](chapters/12-insights/README.md) | Usage report, /insights command | Project Stats page |
+| 13 | [Worktrees](chapters/13-worktrees/README.md) | Isolated branches, parallel sessions | New feature via worktree + merge |
 
 ## วิธีใช้ Playbook
 
@@ -42,8 +48,9 @@ Playbook นี้สอนการใช้ Claude Code โดยการส�
 ```
 lab_claude_2/
 ├── README.md          ← คุณอยู่ที่นี่
+├── Topic              ← course notes อ้างอิง
 ├── chapters/          ← เนื้อหา playbook ทีละ chapter
 ├── docs/              ← spec และ plan ที่เกิดขึ้นระหว่างเรียน
-├── frontend/          ← React app (สร้างใน chapter 01)
-└── backend/           ← Node.js/Express (สร้างใน chapter 01)
+├── frontend/          ← React app (สร้างใน chapter 05)
+└── backend/           ← Node.js/Express (สร้างใน chapter 05)
 ```
