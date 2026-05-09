@@ -1,0 +1,78 @@
+ ▐▛███▜▌   Claude Code v2.1.137
+▝▜█████▛▘  Sonnet 4.6 · Claude Pro
+  ▘▘ ▝▝    ~\Learning_project\lab_claude_2\frontend
+
+✻ Conversation compacted (ctrl+o for history)
+
+
+❯ /compact Only latest conversation                                             
+  ⎿  Compacted (ctrl+o to see full summary)
+  ⎿  Read ..\docs\my-plan\layout-plan.md (472 lines)
+  ⎿  Read src\App.tsx (35 lines)
+  ⎿  Read src\components\Layout.css (129 lines)
+  ⎿  Read src\components\Layout.tsx (33 lines)
+  ⎿  Read src\components\Sidebar.tsx (32 lines)
+  ⎿  Plan file referenced (~\.claude\plans\i-want-to-build-mossy-seal.md)
+  ⎿  Skills restored (superpowers:writing-plans)
+
+❯ /context 
+  ⎿  Context Usage
+     ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛀   Sonnet 4.6
+     ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁   claude-sonnet-4-6
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   37.6k/200k tokens (19%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ 
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Estimated usage by category
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System prompt: 6.3k tokens (3.1%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System tools: 11.7k tokens (5.9%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ Memory files: 535 tokens (0.3%)
+     ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Skills: 1.5k tokens (0.7%)
+     ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Messages: 17.6k tokens (8.8%)
+                           ⛶ Free space: 129.4k (64.7%)
+                           ⛝ Autocompact buffer: 33k tokens (16.5%)
+
+     MCP tools · /mcp (loaded on-demand)
+
+     Available
+     ├ mcp__ide__executeCode
+     ├ mcp__ide__getDiagnostics
+     ├ mcp__plugin_context7_context7__query-docs
+     └ mcp__plugin_context7_context7__resolve-library-id
+
+     Memory files · /memory
+     └ ~\Learning_project\lab_claude_2\CLAUDE.md: 535 tokens
+
+     Skills · /skills
+
+     Plugin
+     ├ skill-creator: 87 tokens
+     ├ frontend-design: 67 tokens
+     ├ verification-before-completion: 67 tokens
+     ├ receiving-code-review: 67 tokens
+     ├ finishing-a-development-branch: 61 tokens
+     ├ using-git-worktrees: 57 tokens
+     ├ brainstorming: 56 tokens
+     ├ using-superpowers: 47 tokens
+     ├ dispatching-parallel-agents: 37 tokens
+     ├ requesting-code-review: 36 tokens
+     ├ executing-plans: 33 tokens
+     ├ systematic-debugging: 31 tokens
+     ├ writing-skills: 31 tokens
+     ├ subagent-driven-development: 31 tokens
+     ├ test-driven-development: 29 tokens
+     ├ writing-plans: 28 tokens
+     └ code-review:code-review: 13 tokens
+
+     ├ claude-api: 189 tokens
+     ├ update-config: 176 tokens
+     ├ schedule: 95 tokens
+     ├ loop: 85 tokens
+     ├ keybindings-help: 61 tokens
+     ├ fewer-permission-prompts: 47 tokens
+     ├ simplify: 23 tokens
+     ├ security-review: 22 tokens
+     ├ init: 16 tokens
+     └ review: 7 tokens
+
+❯ /export @..\chat-log\chapter-4.txt                                            
+  ⎿  Conversation exported to: C:\Users\user\Learning_project\lab_claude_2\front
+     end@..\chat-log\chapter-4.txt

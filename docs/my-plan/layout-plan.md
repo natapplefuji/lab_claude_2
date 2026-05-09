@@ -31,7 +31,7 @@
 **Files:**
 - Create: `frontend/src/data/chapters.ts`
 
-- [ ] **Step 1: Create the chapters data file**
+- [x] **Step 1: Create the chapters data file**
 
 ```ts
 // frontend/src/data/chapters.ts
@@ -74,7 +74,7 @@ git commit -m "feat: add chapter metadata"
 **Files:**
 - Create: `frontend/src/components/Header.tsx`
 
-- [ ] **Step 1: Create Header**
+- [x] **Step 1: Create Header**
 
 ```tsx
 // frontend/src/components/Header.tsx
@@ -114,7 +114,7 @@ git commit -m "feat: add Header component"
 **Files:**
 - Create: `frontend/src/components/Sidebar.tsx`
 
-- [ ] **Step 1: Create Sidebar**
+- [x] **Step 1: Create Sidebar**
 
 ```tsx
 // frontend/src/components/Sidebar.tsx
@@ -165,7 +165,7 @@ git commit -m "feat: add Sidebar component"
 **Files:**
 - Create: `frontend/src/components/Layout.tsx`
 
-- [ ] **Step 1: Create Layout**
+- [x] **Step 1: Create Layout**
 
 ```tsx
 // frontend/src/components/Layout.tsx
@@ -221,7 +221,7 @@ git commit -m "feat: add Layout component"
 **Files:**
 - Create: `frontend/src/components/Layout.css`
 
-- [ ] **Step 1: Create Layout.css**
+- [x] **Step 1: Create Layout.css**
 
 ```css
 /* frontend/src/components/Layout.css */
@@ -374,11 +374,11 @@ git commit -m "feat: add Layout CSS"
 
 Current `App.tsx` uses flat routes. React Router v7's layout route pattern wraps child routes inside a parent that renders `<Outlet />`.
 
-- [ ] **Step 1: Read the current App.tsx**
+- [x] **Step 1: Read the current App.tsx**
 
 Read `frontend/src/App.tsx` to confirm current route structure before editing.
 
-- [ ] **Step 2: Replace App.tsx content**
+- [x] **Step 2: Replace App.tsx content**
 
 ```tsx
 // frontend/src/App.tsx
