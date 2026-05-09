@@ -115,7 +115,7 @@
 
 > **Copy this prompt into Claude Code:**
 > ```
-> Implement the first 6 unchecked implementation tasks from that plan.
+> Implement the first 6 unchecked implementation tasks from this plan(@docs/my-plan/layout-plan.md).
 > Focus only on code changes required for those tasks.
 > Before editing, briefly summarize which 6 tasks you are going to implement.
 > After implementation:
@@ -125,29 +125,19 @@
 >
 > ```
 >
-> **What this does:** Claude จะสร้าง layout components และ integrate เข้ากับ routing
+> **What this does:** Claude จะสร้าง layout components และ integrate ตาม plan
 >
-> **What to watch:** Claude จะอ่าน App.tsx ก่อน แล้วแก้ไขเฉพาะส่วนที่จำเป็น
+> **What to watch:** Claude จะอ่าน ไฟล์ plan implement ตามลำดับ
 
 ---
 
-### Step 4: สร้าง Homepage
+### Step 4: Verify ว่ายังมีส่วนไหนไม่ครบมั้ย
 
 > **Copy this prompt into Claude Code:**
 > ```
-> Update the HomePage component to:
-> - Show "Claude Code Playbook" as the main title
-> - Fetch and display all 13 chapters as cards from GET /api/chapters
-> - Each card shows: chapter number, title, and what you'll learn
-> - Clicking a card navigates to /chapters/:slug
->
-> Also add GET /api/chapters to the backend if it doesn't exist yet.
-> It should read the chapters/ folder and return chapter metadata.
+> [แล้วแต่สถานการณ์] 
 > ```
 >
-> **What this does:** สร้าง homepage ที่แสดง chapters ทั้งหมด
->
-> **What to watch:** Claude จะ coordinate frontend และ backend ใน response เดียว
 
 ---
 
