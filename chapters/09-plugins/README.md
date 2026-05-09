@@ -71,13 +71,14 @@ plugin/
 > **Copy this prompt into Claude Code:**
 > ```
 > Use the frontend-design skill to redesign the docs site.
+> I want look and feel like this https://www.playbook.com/s/community/template-gallery?assetToken=XhVjUg9C6BvfwKppU3d5FXMJ
 > Current issues:
 > - Layout is too plain
 > - Sidebar needs better visual hierarchy
 > - Chapter cards on homepage look generic
 >
 > Apply the skill to improve the design while keeping all
-> existing functionality working.
+> existing functionality working. 
 > ```
 >
 > **What this does:** เรียก frontend-design skill ปรับปรุง UI
