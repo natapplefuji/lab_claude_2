@@ -6,6 +6,9 @@ const router = Router();
 
 const SLUG_RE = /^[a-z0-9-]+$/;
 
+// backend/src/routes/ → backend/src/ → backend/ → repo root → chapters/
+const CHAPTERS_DIR = path.join(__dirname, '..', '..', '..', 'chapters');
+
 router.get('/:slug/content', async (req: Request, res: Response) => {
   const { slug } = req.params;
 
@@ -14,15 +17,7 @@ router.get('/:slug/content', async (req: Request, res: Response) => {
     return;
   }
 
-  const filePath = path.join(
-    __dirname,
-    '..',
-    '..',
-    '..',
-    'chapters',
-    slug,
-    'README.md'
-  );
+  const filePath = path.join(CHAPTERS_DIR, slug, 'README.md');
 
   try {
     const content = await readFile(filePath, 'utf-8');
