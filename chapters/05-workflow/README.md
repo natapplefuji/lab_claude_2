@@ -48,7 +48,7 @@
 > - Renders it as HTML (use marked.js)
 > - Backend route that reads the README.md from /chapters/:slug/
 >
-> What files will you create or modify? What are the risks?
+> What files will you create or modify? What are the risks? Please save plan to @doc/my-plan
 > ```
 >
 > **What this does:** Claude วางแผนและระบุ risks ก่อนเขียน code แม้แต่บรรทัดเดียว

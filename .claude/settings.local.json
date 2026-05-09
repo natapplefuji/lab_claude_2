@@ -13,7 +13,11 @@
       "Bash(Select-Object Name)",
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\" -Force)",
       "PowerShell(ls -Recurse \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\" -Exclude \"node_modules\" | Where-Object { $_.PSIsContainer -or $_.Extension } | Select-Object FullName)",
-      "PowerShell(ls -Recurse \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\\\\src\" | Where-Object { -not $_.PSIsContainer } | Select-Object FullName)"
+      "PowerShell(ls -Recurse \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\\\\src\" | Where-Object { -not $_.PSIsContainer } | Select-Object FullName)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(curl *)",
+      "Bash(npx ts-node -e ' *)"
     ]
   }
 }

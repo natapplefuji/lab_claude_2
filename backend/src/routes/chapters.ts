@@ -65,4 +65,21 @@ router.get('/', (_req, res) => {
   res.json(chapters)
 })
 
+router.get('/:slug/content', (req, res) => {
+  const { slug } = req.params
+
+  if (!/^\d{2}-[a-z0-9-]+$/.test(slug)) {
+    return res.status(400).json({ error: 'Invalid slug' })
+  }
+
+  const readmePath = path.join(CHAPTERS_DIR, slug, 'README.md')
+
+  if (!fs.existsSync(readmePath)) {
+    return res.status(404).json({ error: 'Chapter not found' })
+  }
+
+  const content = fs.readFileSync(readmePath, 'utf-8')
+  res.json({ content })
+})
+
 export default router
