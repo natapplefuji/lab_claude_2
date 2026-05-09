@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import HowItWorks from "./pages/HowItWorks";
 import ChapterPage from "./pages/ChapterPage";
+import References from "./pages/References";
 
 function Home() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="chapters/:slug" element={<ChapterPage />} />
+          <Route path="references" element={<References />} />
         </Route>
       </Routes>
     </BrowserRouter>

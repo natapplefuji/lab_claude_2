@@ -26,6 +26,16 @@ export default function Sidebar({ chapters }: SidebarProps) {
       {chapters.length === 0 && (
         <p className="sidebar-empty">ไม่พบ chapter ที่ตรงกัน</p>
       )}
+      <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
+        <NavLink
+          to="/references"
+          className={({ isActive }) =>
+            isActive ? "chapter-link chapter-link--active" : "chapter-link"
+          }
+        >
+          <span className="chapter-title">อ้างอิง</span>
+        </NavLink>
+      </div>
     </nav>
   );
 }
