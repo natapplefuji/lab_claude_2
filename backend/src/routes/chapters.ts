@@ -27,8 +27,13 @@ router.get('/:slug/content', async (req: Request, res: Response) => {
   try {
     const content = await readFile(filePath, 'utf-8');
     res.json({ content });
-  } catch {
-    res.status(404).json({ error: 'Chapter not found' });
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT') {
+      res.status(404).json({ error: 'Chapter not found' });
+    } else {
+      res.status(500).json({ error: 'Internal server error' });
+    }
   }
 });
 
