@@ -8,6 +8,7 @@ interface SidebarProps {
 export default function Sidebar({ chapters }: SidebarProps) {
   return (
     <nav className="sidebar" aria-label="บท">
+      <div className="sidebar-section-label">บทเรียน</div>
       <ul className="chapter-list">
         {chapters.map((ch) => (
           <li key={ch.id}>
@@ -26,16 +27,16 @@ export default function Sidebar({ chapters }: SidebarProps) {
       {chapters.length === 0 && (
         <p className="sidebar-empty">ไม่พบ chapter ที่ตรงกัน</p>
       )}
-      <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
-        <NavLink
-          to="/references"
-          className={({ isActive }) =>
-            isActive ? "chapter-link chapter-link--active" : "chapter-link"
-          }
-        >
-          <span className="chapter-title">อ้างอิง</span>
-        </NavLink>
-      </div>
+      <div className="sidebar-divider" />
+      <div className="sidebar-section-label">เพิ่มเติม</div>
+      <NavLink
+        to="/references"
+        className={({ isActive }) =>
+          isActive ? "chapter-link chapter-link--active" : "chapter-link"
+        }
+      >
+        <span className="chapter-title">อ้างอิง</span>
+      </NavLink>
     </nav>
   );
 }

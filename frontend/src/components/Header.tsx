@@ -9,7 +9,7 @@ export default function Header({ searchTerm, onSearch }: HeaderProps) {
   return (
     <header className="site-header">
       <span className="site-title">Claude Code Playbook</span>
-      <div style={{ display: "flex", gap: "12px", flex: 1, maxWidth: "600px" }}>
+      <div className="header-search-group">
         <input
           className="search-bar"
           type="search"

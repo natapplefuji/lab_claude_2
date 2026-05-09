@@ -58,7 +58,7 @@ export default function SearchBar() {
   };
 
   return (
-    <div style={{ position: "relative", flex: 1, maxWidth: "400px" }}>
+    <div style={{ position: "relative", flex: 1, minWidth: 0 }}>
       <input
         type="search"
         placeholder="ค้นหาเนื้อหา..."
@@ -67,27 +67,21 @@ export default function SearchBar() {
         onFocus={() => query && results.length > 0 && setIsOpen(true)}
         onBlur={() => setTimeout(() => setIsOpen(false), 200)}
         aria-label="ค้นหาเนื้อหา"
-        style={{
-          width: "100%",
-          padding: "8px 12px",
-          fontSize: "14px",
-          border: "1px solid #ccc",
-          borderRadius: "4px",
-        }}
+        className="search-bar"
+        style={{ width: "100%", maxWidth: "none" }}
       />
       {isOpen && results.length > 0 && (
         <div
           style={{
             position: "absolute",
-            top: "100%",
+            top: "calc(100% + 6px)",
             left: 0,
             right: 0,
-            marginTop: "4px",
-            backgroundColor: "white",
-            border: "1px solid #ccc",
-            borderRadius: "4px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-            maxHeight: "300px",
+            backgroundColor: "var(--bg-elevated)",
+            border: "1px solid var(--border-strong)",
+            borderRadius: "8px",
+            boxShadow: "var(--shadow)",
+            maxHeight: "320px",
             overflowY: "auto",
             zIndex: 1000,
           }}
@@ -97,12 +91,13 @@ export default function SearchBar() {
               key={idx}
               onClick={() => handleResultClick(result.chapterId)}
               style={{
-                padding: "12px",
-                borderBottom: "1px solid #eee",
+                padding: "12px 16px",
+                borderBottom: idx < results.length - 1 ? "1px solid var(--border)" : "none",
                 cursor: "pointer",
+                transition: "background 0.12s",
               }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor = "#f5f5f5")
+                (e.currentTarget.style.backgroundColor = "var(--accent-dim)")
               }
               onMouseLeave={(e) =>
                 (e.currentTarget.style.backgroundColor = "transparent")
@@ -110,23 +105,25 @@ export default function SearchBar() {
             >
               <div
                 style={{
-                  fontWeight: 600,
-                  fontSize: "14px",
-                  marginBottom: "4px",
-                  color: "#222",
+                  fontWeight: 500,
+                  fontSize: "13px",
+                  marginBottom: "3px",
+                  color: "var(--text-h)",
+                  fontFamily: "var(--sans)",
                 }}
               >
                 {result.chapterTitle}
               </div>
               <div
                 style={{
-                  fontSize: "13px",
-                  color: "#666",
-                  lineHeight: "1.4",
+                  fontSize: "12px",
+                  color: "var(--text)",
+                  lineHeight: "1.5",
                   overflow: "hidden",
                   display: "-webkit-box",
                   WebkitLineClamp: 2,
                   WebkitBoxOrient: "vertical",
+                  fontFamily: "var(--sans)",
                 }}
               >
                 {result.excerpt}

@@ -1,14 +1,39 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Layout from "./components/Layout";
 import HowItWorks from "./pages/HowItWorks";
 import ChapterPage from "./pages/ChapterPage";
 import References from "./pages/References";
+import { chapters } from "./data/chapters";
+import "./App.css";
 
 function Home() {
   return (
-    <div>
-      <h1>Claude Code Playbook</h1>
-      <p>เลือก chapter จากแถบด้านซ้ายเพื่อเริ่มเรียนรู้</p>
+    <div className="home">
+      <div className="home-hero">
+        <div className="home-hero-label">คู่มือเรียนรู้ Claude Code</div>
+        <h1 className="home-title">
+          Claude Code<br />Playbook
+        </h1>
+        <p className="home-subtitle">
+          เรียนรู้การใช้งาน Claude Code แบบ hands-on<br />
+          ผ่าน 13 บทที่ออกแบบมาเพื่อนักพัฒนา
+        </p>
+        <Link to="/chapters/01-what-is-claude-code" className="home-cta">
+          เริ่มต้นจาก Chapter 01 →
+        </Link>
+      </div>
+      <div className="chapter-grid-section">
+        <div className="chapter-grid-header">13 บทเรียน</div>
+        <div className="chapter-grid">
+          {chapters.map((ch) => (
+            <Link key={ch.id} to={ch.path} className="chapter-card">
+              <span className="card-num">{ch.id}</span>
+              <span className="card-title">{ch.title}</span>
+              <span className="card-arrow">→</span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
