@@ -77,28 +77,32 @@
 
 > **Copy this prompt into Claude Code:**
 > ```
+> 
 > I want to build the main layout for the docs site. It should have:
 > - A fixed sidebar on the left showing chapter links
 > - A main content area on the right
 > - A header with the site title and a search bar
 >
 > Plan this out before building anything.
+> Create a phased implementation plan with Markdown checkboxes so progress can be tracked > during implementation.
+>
 > ```
 >
+กด `Esc` + `Shift+Tab` ออกจาก Plan Mode
+> ```
+> Save the plan to @docs/my-plan/layout-plan.md 
+> ```
 > **What this does:** ใน Plan mode Claude จะวางแผนก่อน implement
 >
 > **What to watch:** สังเกตว่า Claude แสดง plan ก่อนและรอ confirm ก่อนทำ — ต่างจาก normal mode
 
 ---
 
-### Step 2: ใช้ @ เพื่อ Tag Files
+### Step 2: ใช้ @ เพื่อ Tag Files ทำให้ Claude ไม่ต้องไล่อ่านทุกไฟล์
 
 > **Copy this prompt into Claude Code:**
 > ```
-> @frontend/src/App.tsx @frontend/src/pages/HowItWorks.tsx
->
-> Looking at these files, what's the current state of the frontend?
-> What needs to be added to make the main layout work?
+> @[ตามด้วยชื่อไฟล์] 
 > ```
 >
 > **What this does:** แนบไฟล์เข้า context โดยตรง — Claude เห็นเนื้อหาจริงของไฟล์
@@ -107,16 +111,18 @@
 
 ---
 
-### Step 3: สร้าง Main Layout
+### Step 3: Implement ตาม plan ที่วางไว้
 
 > **Copy this prompt into Claude Code:**
 > ```
-> Build the main layout for the docs site:
-> 1. Create Layout.tsx component with: fixed sidebar (left),
->    main content area (right), header with title + search placeholder
-> 2. Create Sidebar.tsx that fetches GET /api/chapters and renders links
-> 3. Update App.tsx to wrap all routes in Layout
-> 4. Add basic CSS — no framework, just clean minimal styles
+> Implement the first 6 unchecked implementation tasks from that plan.
+> Focus only on code changes required for those tasks.
+> Before editing, briefly summarize which 6 tasks you are going to implement.
+> After implementation:
+> - update the checklist in docs/my-plan/layout-plan.md by marking completed items
+> - summarize what changed
+> - list any remaining blockers or assumptions
+>
 > ```
 >
 > **What this does:** Claude จะสร้าง layout components และ integrate เข้ากับ routing

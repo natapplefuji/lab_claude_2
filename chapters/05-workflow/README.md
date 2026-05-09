@@ -18,7 +18,7 @@
 1. PLAN    — อธิบายสิ่งที่ต้องการ ให้ Claude วางแผนก่อน
 2. CODE    — implement ตาม plan
 3. TEST    — verify ว่าทำงานได้จริง
-4. DOCUMENT — update docs และ CLAUDE.md
+4. DOCUMENT — update docs
 ```
 
 **ทำซ้ำ** สำหรับทุก feature ไม่ว่าจะเล็กหรือใหญ่

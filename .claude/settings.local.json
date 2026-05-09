@@ -8,7 +8,10 @@
       "Bash(Sort-Object FullName)",
       "Bash(Format-Table -AutoSize)",
       "Bash(npm init *)",
-      "Bash(timeout 5 npx ts-node src/index.ts)"
+      "Bash(timeout 5 npx ts-node src/index.ts)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\" -Recurse -Force)",
+      "Bash(Select-Object -Property FullName, PSIsContainer)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\src\" -Recurse -Depth 10 | Select-Object -Property FullName | ForEach-Object { $_.FullName.Replace\\('C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\', ''\\) })"
     ]
   }
 }
