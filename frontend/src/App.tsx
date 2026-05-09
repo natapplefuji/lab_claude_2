@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import HowItWorks from "./pages/HowItWorks";
+import ChapterPage from "./pages/ChapterPage";
 
 function Home() {
   return (
@@ -11,14 +12,6 @@ function Home() {
   );
 }
 
-function ChapterPlaceholder() {
-  return (
-    <p style={{ color: "var(--color-text-muted, #888)" }}>
-      เนื้อหา chapter กำลังจะมาเร็ว ๆ นี้
-    </p>
-  );
-}
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -26,7 +19,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="how-it-works" element={<HowItWorks />} />
-          <Route path="chapters/:id" element={<ChapterPlaceholder />} />
+          <Route path="chapters/:slug" element={<ChapterPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
