@@ -11,7 +11,9 @@
       "Bash(timeout 5 npx ts-node src/index.ts)",
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\" -Recurse -Force)",
       "Bash(Select-Object -Property FullName, PSIsContainer)",
-      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\src\" -Recurse -Depth 10 | Select-Object -Property FullName | ForEach-Object { $_.FullName.Replace\\('C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\', ''\\) })"
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\src\" -Recurse -Depth 10 | Select-Object -Property FullName | ForEach-Object { $_.FullName.Replace\\('C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\frontend\\\\', ''\\) })",
+      "PowerShell(Start-Process -NoNewWindow -FilePath \"npx\" -ArgumentList \"ts-node\", \"src/index.ts\" -WorkingDirectory \"C:\\\\Users\\\\user\\\\Learning_project\\\\lab_claude_2\\\\backend\" -PassThru)",
+      "Bash(curl -s \"http://localhost:3001/api/chapters/01-what-is-claude-code/content\")"
     ]
   }
 }
