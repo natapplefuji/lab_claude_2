@@ -15,7 +15,6 @@ export const chapters: Chapter[] = [
   { id: "08", title: "Skills", path: "/chapters/08-skills" },
   { id: "09", title: "Plugins", path: "/chapters/09-plugins" },
   { id: "10", title: "Hooks", path: "/chapters/10-hooks" },
-  { id: "11", title: "Output Styles", path: "/chapters/11-output-styles" },
-  { id: "12", title: "Insights", path: "/chapters/12-insights" },
-  { id: "13", title: "Worktrees", path: "/chapters/13-worktrees" },
+  { id: "11", title: "Insights", path: "/chapters/11-insights" },
+  { id: "12", title: "Worktrees", path: "/chapters/12-worktrees" },
 ];

@@ -10,7 +10,7 @@ A hands-on Claude Code learning playbook. Learners follow chapter-by-chapter pro
 
 ```
 lab_claude_2/
-├── chapters/          ← 13 chapter READMEs (the playbook content)
+├── chapters/          ← 12 chapter READMEs (the playbook content; chapter 11 "output-styles" has been removed)
 ├── docs/superpowers/  ← specs and plans generated during development
 │   ├── specs/         ← brainstorming output
 │   └── plans/         ← implementation plans
