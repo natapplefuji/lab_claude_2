@@ -183,9 +183,8 @@ git rebase feature/dark-mode
 | 08 | Skills สำหรับ custom workflows |
 | 09 | Plugins จาก marketplace |
 | 10 | Hooks สำหรับ automation |
-| 11 | Output Styles สำหรับเปลี่ยนโหมดการทำงาน |
-| 12 | /Insights สำหรับ usage analysis |
-| 13 | Worktrees สำหรับ isolated development |
+| 11 | /Insights สำหรับ usage analysis |
+| 12 | Worktrees สำหรับ isolated development |
 
 ---
 
