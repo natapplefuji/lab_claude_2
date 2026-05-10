@@ -1,5 +1,35 @@
 {
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "$input = $null; $lines = @(); while ($null -ne ($line = [Console]::In.ReadLine())) { $lines += $line }; $json = $lines -join \"`n\"; try { $obj = $json | ConvertFrom-Json; $f = if ($obj.tool_input.file_path) { $obj.tool_input.file_path } else { $obj.tool_response.filePath }; if ($f -match '\\.(js|jsx|ts|tsx)$') { npx prettier --write $f 2>$null } } catch {}",
+            "statusMessage": "Formatting with prettier...",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "$lines = @(); while ($null -ne ($line = [Console]::In.ReadLine())) { $lines += $line }; $json = $lines -join \"`n\"; $obj = $json | ConvertFrom-Json; $cmd = $obj.tool_input.command; if ($cmd -match 'git\\s+commit') { $files = git diff --name-only --cached 2>$null | Where-Object { $_ -match '\\.(ts|tsx)$' -and (Test-Path $_) }; foreach ($f in $files) { $hits = Select-String -Path $f -Pattern 'TODO' -SimpleMatch; foreach ($h in $hits) { Write-Host \"WARNING: TODO in $($h.Path):$($h.LineNumber) -- $($h.Line.Trim())\" } } }",
+            "statusMessage": "Checking for TODOs...",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }
